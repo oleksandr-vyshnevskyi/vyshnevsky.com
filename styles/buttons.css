@@ -160,6 +160,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn, .btn__icon { transition: none; }
   .btn .btn__icon svg { animation: none !important; }
 }

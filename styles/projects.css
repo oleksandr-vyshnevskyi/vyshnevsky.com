@@ -430,5 +430,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pg-card { opacity: 1; transform: none; }
-  .pg-preview { display: none; }
 }

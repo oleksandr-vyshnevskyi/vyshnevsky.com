@@ -591,7 +591,7 @@ nav#nav.s .nav-scrolled-time {
 #heroScroll { animation: heroFade .5s cubic-bezier(.215, .61, .355, 1) 1.65s both; }
 
 @media (prefers-reduced-motion: reduce) {
-  #heroTag, #heroL1, #heroL2, .hero-cta, #heroScroll { animation: none; }
+  #heroTag, #heroL1, #heroL2, .hero-cta { animation-name: heroFade; }
 }
 
 /* ─── BUTTONS → styles/buttons.css ─── */
@@ -1686,17 +1686,6 @@ button.xp-head:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xp-body,
-  .xp-card,
-  .xp-plus {
-    transition: none;
-  }
-  .xp-now-dot,
-  .xp-logo,
-  .xp-logo--swap .xp-logo-b,
-  .xp-logo--swap::after {
-    animation: none;
-  }
   #aboutImgFront {
     opacity: 1;
     animation: none !important;
@@ -2321,6 +2310,23 @@ a.stk-item:hover .stk-item-go svg {
   content: ' \2192';
 }
 
+.pjx-slide.is-left .pjx-card {
+  transform-origin: right center;
+  transform: perspective(1100px) rotateY(34deg) scale(.94);
+}
+
+.pjx-slide.is-right .pjx-card {
+  transform-origin: left center;
+  transform: perspective(1100px) rotateY(-34deg) scale(.94);
+}
+
+.pjx-list.is-drag {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.pjx-list.is-drag .pjx-card { pointer-events: none; }
+
 .pjx-slide.is-active .pjx-card {
   opacity: 1;
   transform: none;
@@ -2401,6 +2407,8 @@ a.stk-item:hover .stk-item-go svg {
   }
 
   .pjx-slide:not(.is-active) .pjx-card:hover { opacity: .7; }
+
+  .pjx-list { cursor: grab; }
 }
 
 @media (max-width: 768px) {
@@ -4230,19 +4238,32 @@ footer {
   color: var(--m-70);
   margin-bottom: var(--sp-12);
 }
-/* ── prefers-reduced-motion — WCAG 2.1 AA (2.3.3) ── */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html { scroll-behavior: auto !important; }
+
+  .foot-col,
+  .foot-divider,
+  .foot-bottom { transform: none; }
+
+  @keyframes footIn {
+    to { opacity: 1; transform: none; }
   }
-  video {
-    display: none;
+
+  .pt-overlay { transform: none; opacity: 0; }
+  .pt-overlay.pt-out { animation: ptFadeOut .35s ease forwards; }
+  .pt-overlay.pt-in { transform: none; animation: ptFadeIn .4s ease forwards; }
+
+  @keyframes ptFadeOut {
+    from { opacity: 0; }
+    to   { opacity: 1; }
   }
+
+  @keyframes ptFadeIn {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+  }
+
+  .pjx-list { scroll-behavior: auto; }
 }
 /* ── Legal links (footer) ── */
 .foot-copy-sep { margin: 0 var(--sp-4); opacity: .5; }

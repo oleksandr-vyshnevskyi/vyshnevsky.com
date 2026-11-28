@@ -26,15 +26,14 @@ gsap.registerPlugin(ScrollTrigger);
 
   const globeIntro = window.__globeIntro = window.__globeIntro || { p: 0 };
 
-  if (REDUCE_MOTION) {
-    globeIntro.p = 1;
-    gsap.set("#globeCanvas", { clearProps: "all" });
-  } else {
-    gsap.set("#globeCanvas", { opacity: 0 });
-  }
+  if (REDUCE_MOTION) globeIntro.p = 1;
+  gsap.set("#globeCanvas", { opacity: 0 });
 
   function startHeroAnim() {
-    if (REDUCE_MOTION) return;
+    if (REDUCE_MOTION) {
+      gsap.to("#globeCanvas", { opacity: 1, duration: 1, ease: "power1.out", delay: 0.3 });
+      return;
+    }
     const fcp = performance.getEntriesByName('first-contentful-paint')[0];
     const heroStart = (fcp ? fcp.startTime : performance.now()) + 550;
     globeIntro.heroAt = heroStart;
@@ -271,6 +270,10 @@ gsap.registerPlugin(ScrollTrigger);
   let gl = null;
 
   function paint(i) {
+    slides.forEach((s, j) => {
+      s.classList.toggle('is-left', j < i);
+      s.classList.toggle('is-right', j > i);
+    });
     curEl.textContent = pad(i + 1);
     bars.forEach((b, j) => b.classList.toggle('is-on', j === i));
     slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
@@ -330,6 +333,36 @@ gsap.registerPlugin(ScrollTrigger);
     a.addEventListener('blur', () => root.classList.remove('is-kbd'));
   });
 
+  let dragX = 0, dragL = 0, dragMoved = 0, dragging = false;
+  list.addEventListener('dragstart', e => e.preventDefault());
+  list.addEventListener('pointerdown', e => {
+    if (gl || e.pointerType !== 'mouse' || e.button !== 0) return;
+    dragging = true; dragMoved = 0;
+    dragX = e.clientX; dragL = list.scrollLeft;
+    list.classList.add('is-drag');
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - dragX;
+    dragMoved = Math.max(dragMoved, Math.abs(dx));
+    list.scrollLeft = dragL - dx;
+  }, { passive: true });
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    list.classList.remove('is-drag');
+    const c = list.scrollLeft + list.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    slides.forEach((s, i) => {
+      const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - c);
+      if (d < bd) { bd = d; best = i; }
+    });
+    scrollListTo(best);
+  });
+  list.addEventListener('click', e => {
+    if (dragMoved > 6) { e.preventDefault(); e.stopPropagation(); dragMoved = 0; }
+  }, true);
+
   root.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft')  { e.preventDefault(); go(-1); }
@@ -339,7 +372,7 @@ gsap.registerPlugin(ScrollTrigger);
 
   (function dust() {
     const cv = $('pjxDust');
-    if (!cv || REDUCE_MOTION) return;
+    if (!cv) return;
     const ctx = cv.getContext('2d');
     let w = 0, h = 0, dpr = 1, ps = [], on = false, raf = 0;
     const sprite = document.createElement('canvas');
@@ -367,8 +400,8 @@ gsap.registerPlugin(ScrollTrigger);
       return {
         y, u: (Math.random() * 2 - 1) * spread,
         r: 0.6 + Math.random() * 1.6,
-        vy: -(0.08 + Math.random() * 0.25),
-        vx: (Math.random() - 0.5) * 0.12,
+        vy: REDUCE_MOTION ? 0 : -(0.08 + Math.random() * 0.25),
+        vx: REDUCE_MOTION ? 0 : (Math.random() - 0.5) * 0.12,
         p: Math.random() * Math.PI * 2,
         a: 0.25 + Math.random() * 0.55
       };
@@ -383,7 +416,7 @@ gsap.registerPlugin(ScrollTrigger);
         if (q.y < 0 || Math.abs(q.u) > spread) Object.assign(q, spawn(false));
         const x = w / 2 + q.u * w;
         const fade = Math.min(1, q.y / (h * 0.25)) * Math.min(1, (h - q.y) / (h * 0.2));
-        const a = q.a * fade * (0.55 + 0.45 * Math.sin(t / 900 + q.p));
+        const a = q.a * fade * (0.55 + 0.45 * Math.sin(t / (REDUCE_MOTION ? 1800 : 900) + q.p));
         if (a <= 0.01) continue;
         const d = q.r * 6;
         ctx.globalAlpha = a;
@@ -401,7 +434,6 @@ gsap.registerPlugin(ScrollTrigger);
   })();
 
   function canUseGL() {
-    if (REDUCE_MOTION) return false;
     const c = navigator.connection;
     if (c && c.saveData) return false;
     if (navigator.deviceMemory && navigator.deviceMemory <= 1) return false;
@@ -665,6 +697,11 @@ gsap.registerPlugin(ScrollTrigger);
     }
 
     let vTm, vFor = -1;
+    function tryPlay() {
+      if (visible && vFor === active && (!REDUCE_MOTION || hoverT === 1)) video.play().catch(() => {});
+      else if (REDUCE_MOTION) video.pause();
+    }
+
     function loadVideo(i, delay = 320) {
       clearTimeout(vTm);
       vTm = setTimeout(() => {
@@ -681,7 +718,7 @@ gsap.registerPlugin(ScrollTrigger);
           if (i !== active) return;
           vFor = i;
           meshes.forEach((m, j) => { m.userData.u.uVideo.value = j === i ? vTex : blank; });
-          if (visible) video.play().catch(() => {});
+          tryPlay();
           kick();
         });
       }, delay);
@@ -706,9 +743,10 @@ gsap.registerPlugin(ScrollTrigger);
       const on = Math.abs(x) <= pw / 2 && Math.abs(y) <= ph / 2;
       stage.classList.toggle('is-link', on);
       hoverT = on ? 1 : 0;
+      tryPlay();
       kick();
     });
-    stage.addEventListener('pointerleave', () => { hoverT = 0; stage.classList.remove('is-link'); kick(); });
+    stage.addEventListener('pointerleave', () => { hoverT = 0; stage.classList.remove('is-link'); tryPlay(); kick(); });
     window.addEventListener('pointermove', e => {
       if (!down) return;
       const dx = e.clientX - sx, dy = e.clientY - sy;
@@ -769,13 +807,13 @@ gsap.registerPlugin(ScrollTrigger);
       lastR = now;
       const dt = lastF ? Math.min((now - lastF) / 16.667, 4) : 1;
       lastF = now;
-      const k = 1 - Math.pow(1 - 0.085, dt);
+      const k = 1 - Math.pow(1 - (REDUCE_MOTION ? 0.2 : 0.085), dt);
       const prev = cur;
       cur += (target - cur) * k;
       if (Math.abs(target - cur) < 0.05) cur = target;
       vel += ((cur - prev) / dt - vel) * 0.25;
       hover += (hoverT - hover) * (1 - Math.pow(0.85, dt));
-      const bend = 1 + Math.min(Math.abs(vel) * 0.02, 0.7);
+      const bend = REDUCE_MOTION ? 1 : 1 + Math.min(Math.abs(vel) * 0.02, 0.7);
       let busy = Math.abs(target - cur) > 0.05 || Math.abs(vel) > 0.02 || Math.abs(hoverT - hover) > 0.002;
 
       meshes.forEach((m, i) => {
@@ -787,7 +825,7 @@ gsap.registerPlugin(ScrollTrigger);
         const f = Math.max(0, 1 - Math.abs(x) / step);
         const ft = f * f;
         u.uFocus.value += (ft - u.uFocus.value) * (1 - Math.pow(0.82, dt));
-        u.uVel.value = vel;
+        u.uVel.value = REDUCE_MOTION ? 0 : vel;
         u.uBend.value = bend;
         u.uHover.value = i === active ? hover : 0;
         let mt = 0;
@@ -820,7 +858,7 @@ gsap.registerPlugin(ScrollTrigger);
     const vis = new IntersectionObserver(es => {
       visible = es[0].isIntersecting;
       if (visible) {
-        if (vFor === active) video.play().catch(() => {});
+        tryPlay();
         kick();
       } else video.pause();
     }, { threshold: 0.05 });
@@ -828,7 +866,7 @@ gsap.registerPlugin(ScrollTrigger);
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) video.pause();
-      else if (visible && vFor === active) { video.play().catch(() => {}); kick(); }
+      else { tryPlay(); kick(); }
     });
     video.addEventListener('playing', kick);
 
@@ -848,7 +886,7 @@ gsap.registerPlugin(ScrollTrigger);
     });
 
     window.addEventListener('pageshow', e => {
-      if (e.persisted && visible && vFor === active) video.play().catch(() => {});
+      if (e.persisted) tryPlay();
     });
 
     return {
@@ -859,9 +897,9 @@ gsap.registerPlugin(ScrollTrigger);
   }
 
   const head = document.querySelector('.pjx-head');
-  if (!REDUCE_MOTION && window.gsap && window.ScrollTrigger) {
+  if (window.gsap && window.ScrollTrigger) {
     const parts = [head, root, document.querySelector('.pjx-foot')];
-    gsap.set(parts, { opacity: 0, y: 40 });
+    gsap.set(parts, { opacity: 0, y: REDUCE_MOTION ? 0 : 40 });
     ScrollTrigger.create({
       trigger: head,
       start: 'top 85%',
