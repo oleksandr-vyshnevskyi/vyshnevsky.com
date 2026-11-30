@@ -167,6 +167,132 @@ const PROJECTS = [
   },
 
   {
+    id: 20,
+    slug: "domek",
+    title: "Domek — Apartment Booking Platform",
+    type: "Full-stack Web App",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Better Auth",
+      "Tailwind CSS",
+      "TanStack Query"
+    ],
+    year: "2026",
+    client: "Personal project",
+    image: "images/Domek.webp",
+    gallery: [
+      {
+        type: "image",
+        src: "images/Domek1.webp"
+      },
+      {
+        type: "image",
+        src: "images/Domek2.webp"
+      },
+      {
+        type: "image",
+        src: "images/Domek3.webp"
+      },
+      {
+        type: "image",
+        src: "images/Domek4.webp"
+      },
+      {
+        type: "image",
+        src: "images/Domek5.webp"
+      }
+    ],
+    brief: "An apartment-booking marketplace in Polish: guests search and book places to stay, hosts publish and manage their listings, and an admin moderates the catalogue.",
+    caseStudy: {
+      challenge: "My first full-stack project: real accounts and roles, a database, and bookings that can never overlap, not just a front-end demo.",
+      approach: [
+        "Search by city, dates and guests, with filters, sorting and pagination; listings booked on the selected dates are hidden.",
+        "The server checks for overlapping bookings in a serializable transaction, and the host confirms or rejects each one.",
+        "Sign-in with email or Google via Better Auth, plus one-click demo accounts.",
+        "Roles and ownership are checked on the server in every action, not only in the UI.",
+        "Nothing is hard-deleted: listings are hidden and bookings get a status.",
+        "Loading skeletons, error boundaries and empty states on every page."
+      ],
+      result: "A working booking marketplace live on Vercel: 25 listings in 6 cities, guest and host demo accounts, source code on GitHub."
+    },
+    deliverables: [
+      "Search with filters, sorting and pagination",
+      "Overlap-safe bookings in a serializable transaction",
+      "Host dashboard: create, edit and hide listings, upload photos",
+      "Email, Google and one-click demo sign-in with Better Auth",
+      "Role and ownership checks on the server in every action",
+      "Loading, error and empty states on every page"
+    ],
+    liveUrl: "https://domek-six.vercel.app/",
+    codeUrl: "https://github.com/oleksandr-vyshnevskyi/domek"
+  },
+
+  {
+    id: 21,
+    slug: "halny-barbering",
+    title: "Halny — Barbershop Website",
+    type: "Website · Booking flow",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "GSAP",
+      "Lenis",
+      "SCSS Modules"
+    ],
+    year: "2026",
+    client: "Concept project",
+    image: "images/Halny.webp",
+    gallery: [
+      {
+        type: "image",
+        src: "images/Halny1.webp"
+      },
+      {
+        type: "image",
+        src: "images/Halny2.webp"
+      },
+      {
+        type: "image",
+        src: "images/Halny3.webp"
+      },
+      {
+        type: "image",
+        src: "images/Halny4.webp"
+      },
+      {
+        type: "image",
+        src: "images/Halny5.webp"
+      }
+    ],
+    brief: "An editorial website in Polish for a fictional barbershop with two locations, with scroll-driven motion and a complete online booking flow: front-end and API validation, no database (concept project).",
+    caseStudy: {
+      challenge: "Build the kind of site small businesses really order: a strong visual identity, plus a booking flow a customer can finish in a minute.",
+      approach: [
+        "A 5-step booking panel: location → service → barber → date and time → details. Steps that are already chosen are skipped.",
+        "Time slots are generated from each location's opening hours and the service duration; bookings are simulated, no data is stored.",
+        "Every \"Book\" button can pre-select a location, a service or a barber.",
+        "The same validation runs in the browser and in the API route.",
+        "The confirmation screen gives an .ics file for any calendar app.",
+        "Preloader, split-text reveals, a pinned horizontal gallery and a hover preview that follows the cursor; everything is responsive and respects reduced motion."
+      ],
+      result: "A complete multi-page site with a booking flow, live on Vercel, source code on GitHub."
+    },
+    deliverables: [
+      "5-step booking panel with a live summary and total price",
+      "Time slots from opening hours and service duration",
+      "Shared validation in the browser and in the API route",
+      "Calendar export as an .ics file",
+      "GSAP and Lenis motion: preloader, split text, pinned gallery",
+      "Responsive layouts with reduced-motion support"
+    ],
+    liveUrl: "https://halny-barbering.vercel.app/",
+    codeUrl: "https://github.com/oleksandr-vyshnevskyi/halny-barbering"
+  },
+
+  {
     id: 1,
     slug: "nations-on-fire",
     title: "Nations On Fire",

@@ -293,5 +293,57 @@
    "Blog z wieloma układami",
    "CTA wolontariatu i darowizn"
   ]
+ },
+ "domek": {
+  "title": "Domek — platforma rezerwacji noclegów",
+  "type": "Aplikacja full-stack",
+  "client": "Projekt własny",
+  "brief": "Polskojęzyczny serwis rezerwacji noclegów: goście wyszukują i rezerwują miejsca, gospodarze publikują i zarządzają ogłoszeniami, a administrator moderuje katalog.",
+  "deliverables": [
+   "Wyszukiwarka z filtrami, sortowaniem i paginacją",
+   "Rezerwacje bez nakładania się terminów w transakcji serializable",
+   "Panel gospodarza: dodawanie, edycja i ukrywanie ogłoszeń, upload zdjęć",
+   "Logowanie e-mailem, przez Google i kontami demo z Better Auth",
+   "Sprawdzanie ról i własności po stronie serwera w każdej akcji",
+   "Stany ładowania, błędów i puste stany na każdej stronie"
+  ],
+  "caseStudy": {
+   "challenge": "Mój pierwszy projekt full-stack: prawdziwe konta i role, baza danych i rezerwacje, które nigdy się nie nakładają — a nie tylko demo front-endu.",
+   "approach": [
+    "Wyszukiwanie po mieście, datach i liczbie gości, z filtrami, sortowaniem i paginacją; ogłoszenia zajęte w wybranych terminach są ukrywane.",
+    "Serwer sprawdza nakładanie się rezerwacji w transakcji serializable, a gospodarz potwierdza lub odrzuca każdą z nich.",
+    "Logowanie e-mailem lub przez Google z Better Auth oraz konta demo jednym kliknięciem.",
+    "Role i własność są sprawdzane na serwerze w każdej akcji, nie tylko w interfejsie.",
+    "Nic nie jest trwale usuwane: ogłoszenia są ukrywane, a rezerwacje dostają status.",
+    "Szkielety ładowania, error boundaries i puste stany na każdej stronie."
+   ],
+   "result": "Działający serwis rezerwacji na Vercel: 25 ogłoszeń w 6 miastach, konta demo gościa i gospodarza, kod źródłowy na GitHubie."
+  }
+ },
+ "halny-barbering": {
+  "title": "Halny — strona barbershopu",
+  "type": "Strona · rezerwacje online",
+  "client": "Projekt koncepcyjny",
+  "brief": "Polskojęzyczna, edytorska strona fikcyjnego barbershopu z dwoma lokalizacjami, z animacjami przy przewijaniu i pełnym procesem rezerwacji online: walidacja w przeglądarce i w API, bez bazy danych (projekt koncepcyjny).",
+  "deliverables": [
+   "5-etapowy panel rezerwacji z podsumowaniem i ceną na żywo",
+   "Terminy wyliczane z godzin otwarcia i czasu usługi",
+   "Wspólna walidacja w przeglądarce i w trasie API",
+   "Eksport do kalendarza jako plik .ics",
+   "Animacje GSAP i Lenis: preloader, split text, przypięta galeria",
+   "Responsywne układy z obsługą ograniczonego ruchu"
+  ],
+  "caseStudy": {
+   "challenge": "Zbudować stronę, jaką małe firmy naprawdę zamawiają: wyrazistą identyfikację wizualną i rezerwację, którą klient przejdzie w minutę.",
+   "approach": [
+    "5-etapowy panel rezerwacji: lokalizacja → usługa → barber → data i godzina → dane. Wybrane już kroki są pomijane.",
+    "Terminy są wyliczane z godzin otwarcia lokalizacji i czasu trwania usługi; rezerwacje są symulowane, dane nie są zapisywane.",
+    "Każdy przycisk „Zarezerwuj” może z góry wybrać lokalizację, usługę lub barbera.",
+    "Ta sama walidacja działa w przeglądarce i w trasie API.",
+    "Ekran potwierdzenia generuje plik .ics dla dowolnego kalendarza.",
+    "Preloader, odsłanianie tekstu, przypięta pozioma galeria i podgląd podążający za kursorem; wszystko responsywne i z obsługą ograniczonego ruchu."
+   ],
+   "result": "Kompletna, wielostronicowa strona z procesem rezerwacji, opublikowana na Vercel, kod źródłowy na GitHubie."
+  }
  }
 }
