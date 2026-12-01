@@ -68,6 +68,7 @@ function buildRow(p, idx) {
   li.innerHTML = `
     <a class="pg-row" href="${projectHref(p)}" data-img="${p.image ? smallPath(p) : ''}">
       <span class="pg-row-num">${String(idx + 1).padStart(2, '0')}</span>
+      <span class="pg-row-thumb" aria-hidden="true">${p.image ? `<img src="${smallPath(p)}" alt="" width="960" height="540" loading="lazy" decoding="async">` : `<span class="pg-row-thumb-ico">${p.title.charAt(0)}</span>`}</span>
       <span class="pg-row-title">${p.title}</span>
       <span class="pg-row-type">${p.type || ''}</span>
       <span class="pg-row-stack">${(p.stack || []).slice(0, 3).join(' · ')}</span>
