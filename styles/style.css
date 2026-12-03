@@ -493,6 +493,16 @@ nav#nav.s .nav-scrolled-time {
   flex-shrink: 0
 }
 
+.hero-tagline-role,
+.hero-tagline-stack { white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .hero-tagline { align-items: flex-start; }
+  .hero-tagline-line { margin-top: .6em; }
+  .hero-tagline-stack { display: block; margin-top: 4px; }
+  .hero-tagline-dot { display: none; }
+}
+
 /* ── Name block ── */
 .hero-name {
   font-family: 'Syne', sans-serif;

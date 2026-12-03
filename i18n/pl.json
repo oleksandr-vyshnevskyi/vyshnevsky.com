@@ -14,7 +14,7 @@
   "Local time": "Czas lokalny",
   "Menu": "Menu",
   "Scroll": "Przewiń",
-  "<span class=\"hero-tagline-line\"></span> Front-End Developer · React · TypeScript": "<span class=\"hero-tagline-line\"></span> Front-End Developer · React · TypeScript",
+  "<span class=\"hero-tagline-dot\"> · </span>React · TypeScript": "<span class=\"hero-tagline-dot\"> · </span>React · TypeScript",
   "View work": "Zobacz projekty",
   "Get in touch": "Napisz do mnie",
   "Response": "Odpowiedź",
