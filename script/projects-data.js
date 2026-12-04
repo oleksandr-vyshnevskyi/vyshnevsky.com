@@ -178,7 +178,8 @@ const PROJECTS = [
       "PostgreSQL",
       "Better Auth",
       "Tailwind CSS",
-      "TanStack Query"
+      "TanStack Query",
+      "Vitest"
     ],
     year: "2026",
     client: "Personal project",
@@ -214,9 +215,10 @@ const PROJECTS = [
         "Sign-in with email or Google via Better Auth, plus one-click demo accounts.",
         "Roles and ownership are checked on the server in every action, not only in the UI.",
         "Nothing is hard-deleted: listings are hidden and bookings get a status.",
-        "Loading skeletons, error boundaries and empty states on every page."
+        "Loading skeletons, error boundaries and empty states on every page.",
+        "36 unit and component tests with Vitest and Testing Library: booking overlap checks, date utilities, Zod schemas, search URL parsing and the search form."
       ],
-      result: "A working booking marketplace live on Vercel: 25 listings in 6 cities, guest and host demo accounts, source code on GitHub."
+      result: "A finished booking marketplace live on Vercel: 25 listings in 6 cities, guest and host demo accounts, logic covered by unit and component tests, source code on GitHub."
     },
     deliverables: [
       "Search with filters, sorting and pagination",
@@ -224,7 +226,8 @@ const PROJECTS = [
       "Host dashboard: create, edit and hide listings, upload photos",
       "Email, Google and one-click demo sign-in with Better Auth",
       "Role and ownership checks on the server in every action",
-      "Loading, error and empty states on every page"
+      "Loading, error and empty states on every page",
+      "36 unit and component tests with Vitest and Testing Library"
     ],
     liveUrl: "https://domek-six.vercel.app/",
     codeUrl: "https://github.com/oleksandr-vyshnevskyi/domek"

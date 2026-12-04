@@ -305,7 +305,8 @@
    "Panel gospodarza: dodawanie, edycja i ukrywanie ogłoszeń, upload zdjęć",
    "Logowanie e-mailem, przez Google i kontami demo z Better Auth",
    "Sprawdzanie ról i własności po stronie serwera w każdej akcji",
-   "Stany ładowania, błędów i puste stany na każdej stronie"
+   "Stany ładowania, błędów i puste stany na każdej stronie",
+   "36 testów jednostkowych i komponentów z Vitest i Testing Library"
   ],
   "caseStudy": {
    "challenge": "Mój pierwszy projekt full-stack: prawdziwe konta i role, baza danych i rezerwacje, które nigdy się nie nakładają — a nie tylko demo front-endu.",
@@ -315,9 +316,10 @@
     "Logowanie e-mailem lub przez Google z Better Auth oraz konta demo jednym kliknięciem.",
     "Role i własność są sprawdzane na serwerze w każdej akcji, nie tylko w interfejsie.",
     "Nic nie jest trwale usuwane: ogłoszenia są ukrywane, a rezerwacje dostają status.",
-    "Szkielety ładowania, error boundaries i puste stany na każdej stronie."
+    "Szkielety ładowania, error boundaries i puste stany na każdej stronie.",
+    "36 testów jednostkowych i komponentów z Vitest i Testing Library: sprawdzanie nakładania się rezerwacji, funkcje dat, schematy Zod, parsowanie parametrów wyszukiwania i formularz wyszukiwarki."
    ],
-   "result": "Działający serwis rezerwacji na Vercel: 25 ogłoszeń w 6 miastach, konta demo gościa i gospodarza, kod źródłowy na GitHubie."
+   "result": "Ukończony serwis rezerwacji na Vercel: 25 ogłoszeń w 6 miastach, konta demo gościa i gospodarza, logika pokryta testami jednostkowymi i komponentów, kod źródłowy na GitHubie."
   }
  },
  "halny-barbering": {
