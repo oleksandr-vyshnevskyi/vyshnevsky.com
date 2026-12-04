@@ -487,7 +487,6 @@ gsap.registerPlugin(ScrollTrigger);
           wp.x = s * (uFlat + R * sin(a));
           wp.z += min(R * (1.0 - cos(a)), uZMax);
         }
-        wp.y += sin(uv.x * 3.14159) * clamp(uVel, -40.0, 40.0) * -0.5;
         vSide = clamp(e / (uHalfW * 0.55), 0.0, 1.0);
         vDir = s;
         gl_Position = projectionMatrix * viewMatrix * wp;
@@ -731,6 +730,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 
     let down = false, sx = 0, sy = 0, st0 = 0, moved = 0, lock = '', lastX = 0, lastT = 0, flick = 0;
+    stage.addEventListener('touchmove', e => {
+      if (down && lock === 'x' && e.cancelable) e.preventDefault();
+    }, { passive: false });
     stage.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
       down = true; lock = ''; moved = 0;
