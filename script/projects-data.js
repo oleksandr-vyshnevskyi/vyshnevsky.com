@@ -179,7 +179,9 @@ const PROJECTS = [
       "Better Auth",
       "Tailwind CSS",
       "TanStack Query",
-      "Vitest"
+      "Vitest",
+      "Playwright",
+      "GitHub Actions"
     ],
     year: "2026",
     client: "Personal project",
@@ -206,28 +208,27 @@ const PROJECTS = [
         src: "images/Domek5.webp"
       }
     ],
-    brief: "An apartment-booking marketplace in Polish: guests search and book places to stay, hosts publish and manage their listings, and an admin moderates the catalogue.",
+    brief: "A full-stack marketplace for short stays in Poland: guests search and book apartments and houses, hosts publish listings and confirm requests, and an admin moderates the catalogue. The interface is in Polish.",
     caseStudy: {
-      challenge: "My first full-stack project: real accounts and roles, a database, and bookings that can never overlap, not just a front-end demo.",
+      challenge: "My first full-stack project, built like a production app: real accounts and roles, a database, bookings that can never overlap, tests on every level and a public demo anyone can try.",
       approach: [
-        "Search by city, dates and guests, with filters, sorting and pagination; listings booked on the selected dates are hidden.",
-        "The server checks for overlapping bookings in a serializable transaction, and the host confirms or rejects each one.",
-        "Sign-in with email or Google via Better Auth, plus one-click demo accounts.",
-        "Roles and ownership are checked on the server in every action, not only in the UI.",
-        "Nothing is hard-deleted: listings are hidden and bookings get a status.",
-        "Loading skeletons, error boundaries and empty states on every page.",
-        "36 unit and component tests with Vitest and Testing Library: booking overlap checks, date utilities, Zod schemas, search URL parsing and the search form."
+        "No double bookings: the overlap check and the insert run in one serializable transaction, retried automatically on a write conflict.",
+        "Three roles (guest, host, admin) with Zod validation and session, role and ownership checks on the server in every action.",
+        "Search by city, dates and guests with filters, sorting and pagination, all kept in the URL, so every search can be shared and survives a refresh.",
+        "Server Components read data directly; TanStack Query only refreshes the availability calendar after a booking.",
+        "A protected public demo: one-click guest and host accounts, no editing or uploads, and a daily Vercel Cron job that resets demo bookings.",
+        "Tested on three levels: 39 unit and component tests with Vitest and Testing Library, an end-to-end booking flow with Playwright on a separate Neon database branch, and CI on GitHub Actions on every push."
       ],
-      result: "A finished booking marketplace live on Vercel: 25 listings in 6 cities, guest and host demo accounts, logic covered by unit and component tests, source code on GitHub."
+      result: "A finished booking marketplace live on Vercel with 25 listings in 6 cities, Lighthouse mobile scores of 96–98 for performance and 100 for accessibility, best practices and SEO, and the source code on GitHub."
     },
     deliverables: [
-      "Search with filters, sorting and pagination",
-      "Overlap-safe bookings in a serializable transaction",
-      "Host dashboard: create, edit and hide listings, upload photos",
-      "Email, Google and one-click demo sign-in with Better Auth",
-      "Role and ownership checks on the server in every action",
-      "Loading, error and empty states on every page",
-      "36 unit and component tests with Vitest and Testing Library"
+      "Overlap-safe bookings in a serializable transaction with retries",
+      "Guest, host and admin roles checked on the server in every action",
+      "Search with filters, sorting and pagination, all stored in the URL",
+      "Host dashboard: listings, photo uploads and booking requests",
+      "Protected public demo with a daily Cron reset",
+      "39 unit and component tests, a Playwright end-to-end test and CI on GitHub Actions",
+      "Lighthouse mobile: 96–98 performance, 100 accessibility, best practices and SEO"
     ],
     liveUrl: "https://domek-six.vercel.app/",
     codeUrl: "https://github.com/oleksandr-vyshnevskyi/domek"

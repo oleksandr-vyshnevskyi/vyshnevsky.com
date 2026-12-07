@@ -1,4 +1,4 @@
-const FEATURED = ['react-product-catalog', 'ad-aerospace', 'strata', 'qbl'];
+const FEATURED = ['domek', 'react-product-catalog', 'ad-aerospace', 'strata'];
 
 const arrowRight = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const imgPath = p => '/' + p.image.replace(/^\//, '');

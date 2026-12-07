@@ -298,28 +298,27 @@
   "title": "Domek — platforma rezerwacji noclegów",
   "type": "Aplikacja full-stack",
   "client": "Projekt własny",
-  "brief": "Polskojęzyczny serwis rezerwacji noclegów: goście wyszukują i rezerwują miejsca, gospodarze publikują i zarządzają ogłoszeniami, a administrator moderuje katalog.",
+  "brief": "Serwis full-stack do rezerwacji krótkich pobytów w Polsce: goście wyszukują i rezerwują mieszkania i domy, gospodarze publikują ogłoszenia i potwierdzają prośby, a administrator moderuje katalog. Interfejs jest po polsku.",
   "deliverables": [
-   "Wyszukiwarka z filtrami, sortowaniem i paginacją",
-   "Rezerwacje bez nakładania się terminów w transakcji serializable",
-   "Panel gospodarza: dodawanie, edycja i ukrywanie ogłoszeń, upload zdjęć",
-   "Logowanie e-mailem, przez Google i kontami demo z Better Auth",
-   "Sprawdzanie ról i własności po stronie serwera w każdej akcji",
-   "Stany ładowania, błędów i puste stany na każdej stronie",
-   "36 testów jednostkowych i komponentów z Vitest i Testing Library"
+   "Rezerwacje bez nakładania się terminów w transakcji serializable z ponawianiem",
+   "Role gościa, gospodarza i administratora sprawdzane na serwerze w każdej akcji",
+   "Wyszukiwarka z filtrami, sortowaniem i paginacją, cały stan w URL",
+   "Panel gospodarza: ogłoszenia, upload zdjęć i prośby o rezerwację",
+   "Chronione publiczne demo z codziennym resetem przez Cron",
+   "39 testów jednostkowych i komponentów, test end-to-end w Playwright i CI w GitHub Actions",
+   "Lighthouse mobile: 96–98 wydajność, 100 dostępność, dobre praktyki i SEO"
   ],
   "caseStudy": {
-   "challenge": "Mój pierwszy projekt full-stack: prawdziwe konta i role, baza danych i rezerwacje, które nigdy się nie nakładają — a nie tylko demo front-endu.",
+   "challenge": "Mój pierwszy projekt full-stack, zbudowany jak aplikacja produkcyjna: prawdziwe konta i role, baza danych, rezerwacje, które nigdy się nie nakładają, testy na każdym poziomie i publiczne demo, które każdy może wypróbować.",
    "approach": [
-    "Wyszukiwanie po mieście, datach i liczbie gości, z filtrami, sortowaniem i paginacją; ogłoszenia zajęte w wybranych terminach są ukrywane.",
-    "Serwer sprawdza nakładanie się rezerwacji w transakcji serializable, a gospodarz potwierdza lub odrzuca każdą z nich.",
-    "Logowanie e-mailem lub przez Google z Better Auth oraz konta demo jednym kliknięciem.",
-    "Role i własność są sprawdzane na serwerze w każdej akcji, nie tylko w interfejsie.",
-    "Nic nie jest trwale usuwane: ogłoszenia są ukrywane, a rezerwacje dostają status.",
-    "Szkielety ładowania, error boundaries i puste stany na każdej stronie.",
-    "36 testów jednostkowych i komponentów z Vitest i Testing Library: sprawdzanie nakładania się rezerwacji, funkcje dat, schematy Zod, parsowanie parametrów wyszukiwania i formularz wyszukiwarki."
+    "Bez podwójnych rezerwacji: sprawdzenie nakładania się terminów i zapis odbywają się w jednej transakcji serializable, ponawianej automatycznie przy konflikcie zapisu.",
+    "Trzy role (gość, gospodarz, administrator) z walidacją Zod oraz sprawdzaniem sesji, roli i własności na serwerze w każdej akcji.",
+    "Wyszukiwanie po mieście, datach i liczbie gości z filtrami, sortowaniem i paginacją, wszystko w URL, więc każde wyszukiwanie można udostępnić i przetrwa odświeżenie.",
+    "Server Components czytają dane bezpośrednio; TanStack Query odświeża tylko kalendarz dostępności po rezerwacji.",
+    "Chronione publiczne demo: konta gościa i gospodarza jednym kliknięciem, bez edycji i uploadu, a codzienne zadanie Vercel Cron resetuje rezerwacje demo.",
+    "Testy na trzech poziomach: 39 testów jednostkowych i komponentów z Vitest i Testing Library, test end-to-end procesu rezerwacji w Playwright na osobnej gałęzi bazy Neon oraz CI w GitHub Actions przy każdym pushu."
    ],
-   "result": "Ukończony serwis rezerwacji na Vercel: 25 ogłoszeń w 6 miastach, konta demo gościa i gospodarza, logika pokryta testami jednostkowymi i komponentów, kod źródłowy na GitHubie."
+   "result": "Ukończony serwis rezerwacji na Vercel z 25 ogłoszeniami w 6 miastach, wynikami Lighthouse mobile 96–98 za wydajność i 100 za dostępność, dobre praktyki i SEO oraz kodem źródłowym na GitHubie."
   }
  },
  "halny-barbering": {
