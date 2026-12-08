@@ -133,18 +133,30 @@
   ]
  },
  "taskflow": {
-  "type": "Aplikacja webowa",
-  "client": "Projekt koncepcyjny",
-  "brief": "W pełni działająca aplikacja do zarządzania zadaniami wspierana przez AI — z panelem, projektami, kalendarzem, analityką, asystentem AI (Anthropic API) i eksportem danych — w języku polskim.",
+  "title": "TaskFlow — aplikacja do planowania i zarządzania czasem",
+  "type": "Aplikacja full-stack",
+  "client": "Projekt własny",
+  "brief": "Planer full-stack, który łączy długoterminowe cele z codziennymi zadaniami: podpowiada, co zrobić dziś, prognozuje, czy zdążysz, i zamienia notatki pisane zwykłym językiem w uporządkowane zadania. Dostępny po polsku, angielsku i ukraińsku.",
   "deliverables": [
-   "Panel ze statystykami na żywo",
-   "Generowanie zadań z opisu przez AI (Anthropic API)",
-   "Czat z asystentem AI",
-   "System zarządzania projektami i zadaniami",
-   "Widoki kalendarza i analityki",
-   "Tygodniowy raport produktywności od AI",
-   "Eksport danych"
-  ]
+   "Plan dnia, priorytety i prognoza terminów z czystych, przetestowanych algorytmów",
+   "Rozpoznawanie zadań i rozbijanie celów przez AI z wymiennymi dostawcami LLM",
+   "Cele, projekty, zadania cykliczne, timer i analityka postępów",
+   "Synchronizacja kalendarza, powiadomienia push, interfejs PL / EN / UK",
+   "Wspólne kontrakty Zod między React i NestJS w monorepo pnpm",
+   "409 testów jednostkowych i integracyjnych, e2e w Playwright, CI w GitHub Actions"
+  ],
+  "caseStudy": {
+   "challenge": "Aplikacje do planowania to albo proste listy zadań, albo sztywne systemy. Chciałem jednego narzędzia na dowolny horyzont, od dziś do kilku lat naprzód, które nikogo nie zmusza do jednej metody.",
+   "approach": [
+    "Monorepo (pnpm): SPA w React, REST API w NestJS i dwa wspólne pakiety — kontrakty Zod używane przez klienta i serwer oraz pakiet domenowy z czystymi, przetestowanymi algorytmami.",
+    "Algorytmy planowania dnia: ocena i priorytet zadań, plan dnia dopasowujący zadania do wolnego czasu jak problem plecakowy, prognoza terminów na podstawie realnego tempa i automatyczna korekta szacunków czasu.",
+    "Funkcje AI za jedną warstwą LLM z wymiennymi dostawcami (Anthropic, zgodni z OpenAI, lokalna Ollama): zamiana zdania w zadanie, rozbicie celu na kroki i podsumowanie minionego okresu.",
+    "Hierarchia cele → projekty → zadania, zadania cykliczne, timer skupienia, analityka postępów, synchronizacja kalendarza przez linki ICS i powiadomienia push.",
+    "Logowanie JWT z resetem hasła i limitem zapytań, konto demo jednym kliknięciem oraz API przekazywane przez Vercel do usługi Docker na Render.",
+    "409 testów automatycznych w 90 plikach (Vitest), testy end-to-end w Playwright oraz lint, sprawdzanie typów i testy w GitHub Actions przy każdym pushu."
+   ],
+   "result": "Działający planer na Vercel z kontem demo. Kod źródłowy jest na razie prywatny."
+  }
  },
  "restaurant-business": {
   "title": "Restauracja",

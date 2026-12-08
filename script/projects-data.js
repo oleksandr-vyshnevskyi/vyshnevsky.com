@@ -419,30 +419,67 @@ const PROJECTS = [
   {
     id: 5,
     slug: "taskflow",
-    title: "TaskFlow",
-    type: "Web App",
-    stack: ["HTML", "CSS", "JavaScript"],
+    title: "TaskFlow — Planning & Time Management App",
+    type: "Full-stack Web App",
+    stack: [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "TanStack Query",
+      "Zod",
+      "SCSS Modules",
+      "Vitest",
+      "Playwright"
+    ],
     year: "2026",
-    client: "Concept project",
-    platform: "Personal",
+    client: "Personal project",
     image: "images/TaskFlow.webp",
     gallery: [
-      { type: "image", src: "images/TaskFlow4.webp" },
-      { type: "image", src: "images/TaskFlow1.webp" },
-      { type: "image", src: "images/TaskFlow2.webp" },
-      { type: "image", src: "images/TaskFlow3.webp" },
+      {
+        type: "image",
+        src: "images/TaskFlow1.webp"
+      },
+      {
+        type: "image",
+        src: "images/TaskFlow2.webp"
+      },
+      {
+        type: "image",
+        src: "images/TaskFlow3.webp"
+      },
+      {
+        type: "image",
+        src: "images/TaskFlow4.webp"
+      },
+      {
+        type: "image",
+        src: "images/TaskFlow5.webp"
+      }
     ],
-    brief: "A fully functional AI-powered task manager web app with dashboard, projects, calendar, analytics, AI assistant (Anthropic API), and export — built in Polish.",
+    brief: "A full-stack planner that connects long-term goals with everyday tasks: it suggests what to do today, forecasts whether you will make it, and turns plain-language notes into structured tasks. Available in Polish, English and Ukrainian.",
+    caseStudy: {
+      challenge: "Planning apps are either simple to-do lists or rigid systems. I wanted one tool that works for any horizon, from today to several years ahead, without forcing anyone into a strict method.",
+      approach: [
+        "Monorepo (pnpm): React SPA, NestJS REST API and two shared packages — Zod contracts used by both client and server, and a domain package of pure, tested algorithms.",
+        "Daily planning algorithms: task scoring and priority, a day plan that fits tasks into free time like a knapsack problem, deadline forecasts from your real pace, and automatic correction of time estimates.",
+        "AI features behind one LLM layer with swappable providers (Anthropic, OpenAI-compatible, local Ollama): turning a sentence into a task, splitting a goal into steps, and a summary of the past period.",
+        "Goals → projects → tasks hierarchy, recurring tasks, a focus timer, progress analytics, calendar sync via ICS links and push notifications.",
+        "JWT auth with password reset and rate limiting, a one-click demo account, and the API proxied through Vercel to a Docker service on Render.",
+        "409 automated tests in 90 files (Vitest), end-to-end tests with Playwright, and lint, type check and tests on GitHub Actions on every push."
+      ],
+      result: "A working planner live on Vercel with a demo account. The source code is private for now."
+    },
     deliverables: [
-      "Dashboard with live stats",
-      "AI task generation from description (Anthropic API)",
-      "AI chat assistant",
-      "Project & task management system",
-      "Calendar & analytics views",
-      "Weekly AI productivity report",
-      "Data export"
+      "Day plan, priorities and deadline forecast from pure, tested algorithms",
+      "AI task parsing and goal breakdown with swappable LLM providers",
+      "Goals, projects, recurring tasks, timer and progress analytics",
+      "Calendar sync, push notifications, PL / EN / UK interface",
+      "Shared Zod contracts between React and NestJS in a pnpm monorepo",
+      "409 unit and integration tests, Playwright e2e, CI on GitHub Actions"
     ],
-    liveUrl: "https://oleksandr-vyshnevskyi.github.io/TaskFlow.github.io/"
+    liveUrl: "https://taskflow-beige-gamma.vercel.app/"
   },
 
   {
