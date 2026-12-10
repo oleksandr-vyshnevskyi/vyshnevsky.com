@@ -100,7 +100,6 @@
   "United Kingdom · Custom Website · 3 days": "Wielka Brytania · Strona na zamówienie · 3 dni",
   "Poland · Custom Website · 9 days": "Polska · Strona na zamówienie · 9 dni",
   "Kazakhstan · Custom Website · 5 days": "Kazachstan · Strona na zamówienie · 5 dni",
-  "Kyiv, Ukraine": "Kijów, Ukraina",
   "Got something<br>to build? <span class=\"glow\">Let's ship it.</span>": "Masz coś<br>do zbudowania? <span class=\"glow\">Zróbmy to.</span>",
   "Drop me a message — I'll review your brief and reply within 12 hours with a clear timeline and fixed price. No vague estimates.": "Napisz do mnie — przejrzę Twój brief i w ciągu 12 godzin odpowiem z jasnym harmonogramem i stałą ceną. Bez ogólnikowych wycen.",
   "Send a brief": "Wyślij brief",
@@ -310,9 +309,13 @@
   "Project": "Projekt",
   "Website design": "Projekt strony",
   "CRM web app": "Aplikacja CRM",
-  "Face &amp; body mask setup": "Konfiguracja masek na twarz i ciało",
-  "France": "Francja",
-  "View project": "Zobacz projekt"
+  "View project": "Zobacz projekt",
+  "United Kingdom": "Wielka Brytania",
+  "United States": "Stany Zjednoczone",
+  "Canada": "Kanada",
+  "Poland": "Polska",
+  "Italy": "Włochy",
+  "Kazakhstan": "Kazachstan"
  },
  "js": {
   "Name is required": "Podaj imię",
@@ -361,7 +364,6 @@
   "Fiverr / UpWork",
   "React Router",
   "React Hook Form",
-  "Did the task very quickly.",
   "Nations On Fire",
   "React · TypeScript · Vite",
   "WordPress · PHP · Three.js",
@@ -395,13 +397,9 @@
   "<strong>Great work and very professional!</strong> Highly recommend!",
   "Excellent work and good communication, <strong>professional approach</strong> to project. Looking forward to working on future projects!",
   "<strong>Excellent solution</strong> for the form validation task — clean, reusable code covering name, email, and international phone validation. Communication was professional, delivery on time, and the result exceeded expectations.",
-  "<strong>Thank you!</strong>",
-  "<strong>Did the task very quickly.</strong>",
   "IML Technology",
   "CaseHug",
   "SwipeRoulette",
-  "AD Aerospace",
-  "sarobastien",
-  "Thank you!"
+  "AD Aerospace"
  ]
 }

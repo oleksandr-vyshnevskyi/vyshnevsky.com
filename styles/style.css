@@ -2610,22 +2610,31 @@ a.rvm-proj:focus-visible {
   border-top: 1px solid var(--ga-10);
 }
 
-.review-avatar {
+.rvm-flag {
+  position: relative;
   width: 38px;
   height: 38px;
-  border-radius: 50%;
-  background: var(--ga-15);
-  border: 1px solid var(--ga-20);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  font-family: 'Syne', sans-serif;
-  font-weight: 700;
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-ui);
-  color: var(--g);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--ga-35), 0 0 0 4px rgba(var(--g-rgb), .06);
+  transition: box-shadow var(--dur) var(--ease-out);
 }
+
+.rvm-flag img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.7) brightness(.85);
+  transition: filter var(--dur) var(--ease-out);
+}
+
+.rvm-card:hover .rvm-flag {
+  box-shadow: 0 0 0 1px var(--g), 0 0 14px rgba(var(--g-rgb), .35);
+}
+
+.rvm-card:hover .rvm-flag img { filter: none; }
 
 .rvm-who {
   display: flex;
