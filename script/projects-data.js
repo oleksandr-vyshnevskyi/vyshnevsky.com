@@ -357,6 +357,14 @@ const PROJECTS = [
       "Social media integration (WhatsApp, Instagram, TikTok)",
       "Responsive layout"
     ],
+    review: {
+      text: "Excellent solution for the form validation task — clean, reusable code covering name, email, and international phone validation. Communication was professional, delivery on time, and the result exceeded expectations.",
+      author: "Kaitimbet",
+      initials: "KA",
+      stars: 5,
+      platform: "Fiverr",
+      country: "Kazakhstan"
+    },
     liveUrl: "https://oleksandr-vyshnevskyi.github.io/KAAS.github.io/"
   },
 
@@ -385,6 +393,14 @@ const PROJECTS = [
       "Payrolling & billing services sections",
       "Phone CTA & LinkedIn integration"
     ],
+    review: {
+      text: "Oleksandr truly impressed with an attention to detail and coding expertise that exceeded expectations. His proactive communication and ability to deliver on time made working with him a seamless experience. A fantastic choice in website development!",
+      author: "Igor K.",
+      initials: "IK",
+      stars: 5,
+      platform: "Fiverr",
+      country: "United States"
+    },
     liveUrl: "https://oleksandr-vyshnevskyi.github.io/HTP.github.io/"
   },
 
@@ -413,6 +429,14 @@ const PROJECTS = [
       "Live support & instant platform UI",
       "Steam login integration link"
     ],
+    review: {
+      text: "Great work and very professional! Highly recommend!",
+      author: "Skip P.",
+      initials: "SK",
+      stars: 5,
+      platform: "Fiverr",
+      country: "United Kingdom"
+    },
     liveUrl: "https://oleksandr-vyshnevskyi.github.io/CaseHyg.github.io/"
   },
 
@@ -618,6 +642,14 @@ const PROJECTS = [
       "Subscription / pricing plans",
       "Authentication modals (Sign In / Register)"
     ],
+    review: {
+      text: "Excellent work and good communication, professional approach to project. Looking forward to working on future projects!",
+      author: "Selw P.",
+      initials: "SP",
+      stars: 5,
+      platform: "Fiverr",
+      country: "Poland"
+    },
     liveUrl: "https://oleksandr-vyshnevskyi.github.io/Chat.github.io/"
   },
 

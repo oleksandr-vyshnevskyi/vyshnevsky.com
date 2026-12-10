@@ -2434,179 +2434,224 @@ a.stk-item:hover .stk-item-go svg {
   .pjx-nav { display: none; }
 }
 
-/* ═══════════════════════════════════════════════
-   REVIEWS — full patch
-   (lines ~1478-1678 in style.css)
-   ═══════════════════════════════════════════════ */
-
 #reviews {
   padding: var(--section-pad) 0 0;
 }
 
-/* Container — uses .wrap like every other section */
-#reviews .wrap {
-  /* inherits max-width: 1440px; padding: 0 var(--side-pad) — already set */}
+#reviews .sh { margin-bottom: clamp(2.5rem, 4.5vw, 4rem); }
 
-/* ── The grid itself ── */
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-24);
-  height: 520px;
-  overflow: hidden;
+.rvm {
   position: relative;
-  /* fade-mask via mask-image — cards fade out smoothly at the edges,
-     22% top and 22% bottom = ~114px on a 520px-tall grid.
-     Cards appear/disappear gracefully, without a hard edge. */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 22%,
-    black 78%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 22%,
-    black 78%,
-    transparent 100%
-  );
+  overflow: hidden;
+  padding: var(--sp-8) 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--side-pad), #000 calc(100% - var(--side-pad)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--side-pad), #000 calc(100% - var(--side-pad)), transparent);
 }
 
-.reviews-grid::before,
-.reviews-grid::after { display: none; }
-
-/* ── Column — scrolling strip ── */
-.reviews-col {
+.rvm-track {
   display: flex;
-  flex-direction: column;
+  align-items: stretch;
   gap: var(--sp-24);
-  will-change: transform;
-  /* overflow-y: auto removed — scrolling is driven by JS drag */
+  width: max-content;
+  padding: 0 var(--side-pad);
+  touch-action: pan-y;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
+  will-change: transform;
 }
 
-/* "Grabbed" state — the cursor is changed via inline style in JS (col.style.cursor) */
+.rvm.is-drag .rvm-track { cursor: grabbing; }
 
-/* Column scrolling is fully driven from script.js via translateY(),
-   with a seamless modulo wrap. The old CSS animation reviewsUp
-   and its pause-on-hover were dead code: JS always
-   overrode them with inline animation:none — removed to avoid confusion. */
-
-/* ── Card ── */
-.review-card {
+.rvm-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 340px;
+  padding: var(--sp-24) var(--sp-24) var(--sp-16);
   background: var(--bg2);
   border: 1px solid var(--ga-10);
   border-radius: var(--r-lg);
-  padding: var(--sp-32);
-  position: relative;
-  overflow: hidden;
-  transition: border-color var(--dur);
-  /* min-height — short reviews don't look like stubs */
-  min-height: 190px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  /* no shrinking inside the flex column */
-  flex-shrink: 0;
+  transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
 }
 
-.review-card::before {
+.rvm-card--s { width: 300px; }
+.rvm-card--l { width: 440px; }
+
+.rvm-card::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0;
+  top: 0;
+  left: 12%;
+  right: 12%;
   height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--ga-35),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--g), transparent);
   opacity: 0;
-  transition: opacity var(--dur);
-}
-.review-card:hover {
-  border-color: var(--ga-20);
-}
-.review-card:hover::before {
-  opacity: 1;
+  transition: opacity var(--dur) var(--ease-out);
 }
 
-/* ── Stars ── */
-.review-stars {
-  color: var(--g);
-  font-size: .95rem;
-  letter-spacing: var(--ls-label);
-  margin-bottom: var(--sp-16);
+.rvm-card:hover { border-color: var(--ga-20); }
+
+.rvm-card:hover::before { opacity: .8; }
+
+.rvm-stars {
+  display: block;
+  width: 86px;
+  height: 17px;
+  margin-bottom: var(--sp-12);
 }
 
-/* ── Review text ── */
-.review-text {
+.rvm-text {
+  flex: 1;
+  margin: 0 0 var(--sp-16);
   font-size: var(--fs-body-sm);
-  color: var(--m);
   line-height: var(--lh-body);
   font-weight: 300;
-  font-style: italic;
-  /* stretch so the footer is always at the card bottom */
-  flex: 1;
-  margin-bottom: var(--sp-24);
-}
-.review-text strong {
-  color: var(--t);
-  font-weight: 500;
-  font-style: normal;
+  color: var(--m);
 }
 
-/* ── Footer cards ── */
-.review-footer {
+.rvm-text strong {
+  color: var(--t-bright);
+  font-weight: 500;
+}
+
+.rvm-proj {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  margin-bottom: var(--sp-16);
+  padding: var(--sp-8);
+  border: 1px solid var(--ga-10);
+  border-radius: var(--r);
+  background: rgba(var(--g-rgb), .03);
+  color: var(--t);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+}
+
+.rvm-proj--plain { padding-left: var(--sp-12); }
+
+.rvm-proj-thumb {
+  width: 56px;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--ga-08);
+}
+
+.rvm-proj-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.rvm-proj-txt {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.rvm-proj-lab {
+  font-size: .62rem;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: rgba(var(--m-rgb), .7);
+}
+
+.rvm-proj-name {
+  margin-top: .1rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: var(--fs-small);
+  color: var(--t-bright);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rvm-proj--plain .rvm-proj-name { color: var(--t); }
+
+.rvm-proj-arrow {
+  width: 16px;
+  height: 16px;
+  margin-right: var(--sp-4);
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--g);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+a.rvm-proj:hover {
+  border-color: var(--ga-35);
+  background: var(--ga-08);
+}
+
+a.rvm-proj:hover .rvm-proj-arrow { transform: translate(2px, -2px); }
+
+a.rvm-proj:focus-visible {
+  outline: 2px solid var(--g);
+  outline-offset: 2px;
+}
+
+.rvm-foot {
   display: flex;
   align-items: center;
   gap: var(--sp-12);
   padding-top: var(--sp-16);
   border-top: 1px solid var(--ga-10);
-  /* pinned to the bottom via flex-column + review-text: flex:1 */
 }
 
-/* ── Avatar with a solid background ── */
 .review-avatar {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  /* green background — initials stay readable on any backdrop */
   background: var(--ga-15);
   border: 1px solid var(--ga-20);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   font-family: 'Syne', sans-serif;
   font-weight: 700;
   font-size: var(--fs-label);
-  color: var(--g);
-  flex-shrink: 0;
   letter-spacing: var(--ls-ui);
+  color: var(--g);
 }
 
-/* ── Name and meta ── */
-.review-name {
+.rvm-who {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.rvm-name {
   font-family: 'Syne', sans-serif;
   font-weight: 700;
   font-size: var(--fs-small);
   color: var(--t);
 }
-.review-meta {
-  font-size: var(--fs-label);
-  color: var(--m);
+
+.rvm-meta {
   margin-top: .15rem;
+  font-size: var(--fs-label);
   line-height: var(--lh-ui);
+  color: var(--m);
 }
 
-/* ── Platform badge ── */
-.review-platform {
-  margin-left: auto;
-  font-size: var(--fs-label);
+.rvm-pl {
+  flex-shrink: 0;
+  align-self: center;
+  font-size: .68rem;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--g);
@@ -2614,134 +2659,70 @@ a.stk-item:hover .stk-item-go svg {
   border: 1px solid var(--ga-10);
   padding: var(--sp-4) var(--sp-12);
   border-radius: var(--r-pill);
-  white-space: nowrap;
-  flex-shrink: 0;
 }
 
-/* ══════════ Responsive ══════════ */
-
-/* Tablet — 2 columns */
-@media (max-width: 1100px) {
-  .reviews-grid {
-    grid-template-columns: repeat(2, 1fr);
-    height: 480px;
-  }
-  .reviews-col.col-2 {
-    display: none;
-  }
+.rvm-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  width: 300px;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid var(--ga-35);
+  background: var(--bg2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 40px rgba(var(--g-rgb), .12);
+  pointer-events: none;
+  opacity: 0;
+  scale: .9;
+  transition: opacity .25s ease, scale .35s var(--ease-out);
 }
 
-/* Mobile — 1 column */
-@media (max-width: 640px) {
-  .reviews-grid {
-    grid-template-columns: 1fr;
-    height: 440px;
-  }
-  .reviews-col.col-1,
-  .reviews-col.col-2 {
-    display: none;
-  }
-  .review-card {
-    padding: var(--sp-24);
-    min-height: 170px;
-  }
+.rvm-preview.on {
+  opacity: 1;
+  scale: 1;
 }
-/* ── SVG stars ── */
-.review-stars {
-  margin-bottom: var(--sp-16);
-  line-height: var(--lh-heading);
-}
- 
-.stars-svg {
+
+.rvm-preview img {
   display: block;
-  width: 110px;
-  height: 20px;
-  overflow: visible; /* so the glow filter isn't clipped */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
- 
-/* ── Drag hint ── */
-.reviews-hint {
-  display: flex;
+
+.rvm-preview-cta {
+  position: absolute;
+  left: var(--sp-12);
+  bottom: var(--sp-12);
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--sp-8);
-  margin-top: var(--sp-24);
-  font-size: var(--fs-label);
+  gap: .35rem;
+  padding: var(--sp-4) var(--sp-12);
+  border-radius: var(--r-pill);
+  background: var(--g);
+  color: var(--g-btn);
+  font-size: .68rem;
+  font-weight: 600;
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
-  color: var(--m);
-  opacity: .8;
-  transition: opacity var(--dur);
-  pointer-events: none;
-  user-select: none;
 }
- 
-/* On touch devices the hint is a bit brighter — it matters more there */
-@media (hover: none) {
-  .reviews-hint {
-    opacity: .7;
-  }
+
+.rvm-preview-cta .rvm-proj-arrow {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  color: inherit;
 }
- 
-/* Hide the hint once the user has started interacting */
-.reviews-hint.is-hidden {
-  opacity: 0;
-}
-/* ── Section heading on mobile ── */
+
 @media (max-width: 640px) {
-  #reviews .sh {
-    font-size: var(--fs-h1);
-    margin-bottom: var(--sp-32) !important;
-  }
-}
-
-/* ── Tablet: 2 columns ── */
-@media (max-width: 1100px) {
-  .reviews-grid {
-    grid-template-columns: repeat(2, 1fr);
-    /* Taller — 480px was not enough */
-    height: 560px;
-  }
-}
-
-/* ── Mobile: 1 column ── */
-@media (max-width: 640px) {
-  .reviews-grid {
-    grid-template-columns: 1fr;
-    height: 500px;
-  }
-
-  /* Card — smaller padding to fit the 1.5rem wrap */
-  .review-card {
-    padding: var(--sp-24);
-    border-radius: var(--r);
-    min-height: 160px;
-  }
-
-  .review-text {
-    margin-bottom: var(--sp-16);
-  }
-
-  .review-footer {
-    gap: var(--sp-12);
-    padding-top: var(--sp-16);
-  }
-
-  .review-avatar {
-    width: 32px;
-    height: 32px;
-  }
-
-
-
-  .review-platform {
-    padding: .18rem var(--sp-8);
-  }
-
-  /* Hint slightly smaller */
-  .reviews-hint {
-    margin-top: var(--sp-16);
-  }
+  #reviews .sh { font-size: var(--fs-h1); }
+  .rvm-track { gap: var(--sp-16); }
+  .rvm-card,
+  .rvm-card--s,
+  .rvm-card--l { width: min(84vw, 340px); }
+  .rvm { -webkit-mask-image: none; mask-image: none; }
 }
 
 /* ─── PROJ REVEAL BUTTON ─── */

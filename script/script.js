@@ -1131,289 +1131,224 @@ gsap.registerPlugin(ScrollTrigger);
 })();
 
 
-/* ═══════════════════════════════════════════════════════════════
-   REVIEWS — single review list + dynamic distribution across columns
-   Seamless infinite scroll via modulo-wrapped translateY (no getBoundingClientRect
-   or DOM recycling in the animation loop — expensive and janky at 60fps).
-
-   Previously each review was hard-wired to its column (data-col),
-   so on mobile (1 column) only 2 of 6 reviews were visible —
-   the other 4 just sat in hidden columns.
-   Now all cards are one list; when the breakpoint changes the columns
-   are rebuilt and the list is dealt out round-robin, so
-   mobile shows the full set of reviews, just in one strip.
-   ═══════════════════════════════════════════════════════════════ */
 (function () {
-  const grid = document.getElementById('reviewsGrid');
-  if (!grid) return;
+  const root = document.getElementById('rvm');
+  const track = document.getElementById('rvmTrack');
+  if (!root || !track) return;
+  const originals = Array.from(track.children);
+  if (!originals.length) return;
 
-  // Master list of reviews — HTML order = display order.
-  // Stored once as the "source of truth"; columns clone from it.
-  const masterCards = Array.from(grid.querySelectorAll('.review-card'));
-  if (!masterCards.length) return;
-  grid.innerHTML = '';
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const SPEED = 38;
+  let clones = [];
+  let period = 0;
+  let pos = 0;
+  let vel = 0;
+  let cur = 0;
+  let last = 0;
+  let raf = 0;
+  let visible = false;
+  let hovered = false;
+  let focused = false;
+  let down = false;
+  let dragged = false;
+  let sx = 0, sp = 0, lx = 0, lt = 0, pid = null;
 
-  // Pause all rAF loops while the section is off-screen (saves CPU/battery)
-  let reviewsVisible = false;
-  new IntersectionObserver(([e]) => { reviewsVisible = e.isIntersecting; }, { threshold: 0 }).observe(grid);
+  originals.forEach(c => c.querySelectorAll('img').forEach(i => { i.draggable = false; }));
 
-  const autoSpeeds = REDUCE_MOTION ? [0, 0, 0] : [0.55, 0.42, 0.50];
-  const GAP = 24;
-
-  function visibleCols() {
-    if (window.innerWidth <= 640)  return 1;
-    if (window.innerWidth <= 1100) return 2;
-    return 3;
+  function build() {
+    clones.forEach(c => c.remove());
+    clones = [];
+    const first = originals[0];
+    const lastEl = originals[originals.length - 1];
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    period = lastEl.offsetLeft + lastEl.offsetWidth + gap - first.offsetLeft;
+    if (period <= 0) return;
+    const need = Math.ceil(root.clientWidth / period) + 1;
+    for (let k = 0; k < need; k++) {
+      originals.forEach(c => {
+        const cl = c.cloneNode(true);
+        cl.setAttribute('aria-hidden', 'true');
+        cl.inert = true;
+        cl.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+        cl.querySelectorAll('img').forEach(i => { i.draggable = false; });
+        track.appendChild(cl);
+        clones.push(cl);
+      });
+    }
+    pos = ((pos % period) + period) % period;
+    apply();
   }
 
-  function buildColumn(cardsForCol, ci) {
-    const col = document.createElement('div');
-    col.className = `reviews-col col-${ci}`;
-    col.style.cssText = `
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      will-change: transform;
-      cursor: grab;
-      user-select: none;
-      -webkit-user-select: none;
-      position: relative;
-    `;
+  function apply() {
+    track.style.transform = `translate3d(${-pos}px,0,0)`;
+  }
 
-    const originals = cardsForCol.map(c => {
-      const clone = c.cloneNode(true);
-      clone.style.flexShrink = '0';
-      col.appendChild(clone);
-      return clone;
-    });
-    grid.appendChild(col);
+  function wrap() {
+    if (period > 0) pos = ((pos % period) + period) % period;
+  }
 
-    // "Period" of the loop — total height of one full set of the column's cards
-    const setHeight = originals.reduce((s, el) => s + el.offsetHeight + GAP, 0); // 1 measurement, not in the loop
+  const autoOn = () => !REDUCE_MOTION && visible && !hovered && !focused && !down && !document.hidden;
 
-    // Duplicate the set until the column covers the grid at least 2.5 times
-    const gridH = grid.offsetHeight || 520;
-    const minH  = gridH * 2.5;
-    let totalH  = setHeight;
-    let safety  = 0;
-    while (totalH < minH && safety++ < 40) {
-      cardsForCol.forEach(c => {
-        const clone = c.cloneNode(true);
-        clone.style.flexShrink = '0';
-        clone.setAttribute('aria-hidden', 'true'); /* loop filler — screen readers read each review once */
-        col.appendChild(clone);
-      });
-      totalH += setHeight;
-    }
-
-    let offset = 0;
-    let vel = 0;
-    let dragging = false;
-    let hovered = false;
-    let prevY = 0;
-    let lastY = 0;
-    let lastT = 0;
-    let initialized = false;
-    let destroyed = false;
-    const speed = autoSpeeds[ci % autoSpeeds.length];
-
-    function apply() {
-      col.style.transform = `translateY(${offset}px)`;
-    }
-
-    // Keep offset within (-setHeight, 0] — pure arithmetic, no DOM/layout.
-    function wrap() {
-      if (setHeight <= 0) return;
-      if (offset <= -setHeight) offset += setHeight * Math.ceil(-offset / setHeight);
-      else if (offset > 0) offset -= setHeight * Math.ceil(offset / setHeight);
-    }
-
-    function tick() {
-      if (destroyed) return;
-      if (reviewsVisible && !dragging) {
-        if (hovered) {
-          /* Paused — smoothly decelerate to zero */
-          vel *= 0.85;
-          if (Math.abs(vel) > 0.05) {
-            offset += vel;
-            wrap();
-            apply();
-          }
-        } else {
-          /* Auto-scroll — accelerate or hold speed */
-          if (Math.abs(vel) > speed) {
-            vel *= 0.93;
-          } else {
-            vel = -speed;
-          }
-          offset += vel;
-          wrap();
-          apply();
-        }
+  function tick(t) {
+    raf = 0;
+    const dt = Math.min(0.05, (t - (last || t)) / 1000);
+    last = t;
+    const target = autoOn() ? SPEED : 0;
+    if (!down) {
+      if (Math.abs(vel) > 1) {
+        pos += vel * dt;
+        vel *= Math.pow(0.04, dt);
+        cur = 0;
+      } else {
+        vel = 0;
+        cur += (target - cur) * Math.min(1, dt * 3);
+        pos += cur * dt;
       }
-      requestAnimationFrame(tick);
-    }
-
-    function init() {
-      if (initialized) return;
-      initialized = true;
-      vel = -speed;
-      requestAnimationFrame(tick);
-    }
-
-    setTimeout(init, 100);
-
-    /* ── Hover pause (not while dragging) ── */
-    col.addEventListener('mouseenter', () => { hovered = true; });
-    col.addEventListener('mouseleave', () => { hovered = false; });
-
-    /* ── Hide the hint after the first drag ── */
-    function hideHint() {
-      const hint = grid.parentElement.querySelector('.reviews-hint');
-      if (hint) hint.classList.add('is-hidden');
-    }
-
-    /* ══ MOUSE ══ */
-    function onMouseDown(e) {
-      init();
-      hideHint();
-      dragging = true;
-      prevY = e.clientY;
-      lastY = e.clientY;
-      lastT = performance.now();
-      vel = 0;
-      col.style.cursor = 'grabbing';
-    }
-
-    function onMouseMove(e) {
-      if (!dragging) return;
-      const dy = e.clientY - prevY;
-      prevY = e.clientY;
-
-      const now = performance.now();
-      const dt = now - lastT || 16;
-      vel = (e.clientY - lastY) / dt * 16;
-      lastY = e.clientY;
-      lastT = now;
-
-      offset += dy;
       wrap();
       apply();
     }
-
-    function onMouseUp() {
-      if (!dragging) return;
-      dragging = false;
-      col.style.cursor = 'grab';
-    }
-
-    col.addEventListener('mousedown', onMouseDown);
-    window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('mouseup', onMouseUp);
-
-    /* ══ TOUCH ══ */
-    let touchStartX = 0;
-    let touchIntent = null;
-
-    function onTouchStart(e) {
-      init();
-      hideHint();
-      prevY = e.touches[0].clientY;
-      touchStartX = e.touches[0].clientX;
-      lastY = prevY;
-      lastT = performance.now();
-      vel = 0;
-      touchIntent = null;
-      dragging = true;
-    }
-
-    function onTouchMove(e) {
-      if (!dragging) return;
-      const curY = e.touches[0].clientY;
-      const dy = curY - prevY;
-      const dx = e.touches[0].clientX - touchStartX;
-
-      if (touchIntent === null && (Math.abs(curY - lastY) > 4 || Math.abs(dx) > 4)) {
-        touchIntent = Math.abs(curY - lastY) >= Math.abs(dx) ? 'col' : 'page';
-      }
-
-      if (touchIntent === 'page') {
-        dragging = false;
-        return;
-      }
-
-      if (touchIntent === 'col') {
-        if (e.cancelable) e.preventDefault();
-
-        const now = performance.now();
-        const dt = now - lastT || 16;
-        vel = dy / dt * 16;
-        lastY = curY;
-        lastT = now;
-
-        prevY = curY;
-        offset += dy;
-        wrap();
-        apply();
-      }
-    }
-
-    function onTouchEnd() {
-      if (!dragging) return;
-      dragging = false;
-    }
-
-    col.addEventListener('touchstart', onTouchStart, { passive: true });
-    col.addEventListener('touchmove', onTouchMove, { passive: false });
-    col.addEventListener('touchend', onTouchEnd, { passive: true });
-
-    return {
-      destroy() {
-        destroyed = true;
-        window.removeEventListener('mousemove', onMouseMove);
-        window.removeEventListener('mouseup', onMouseUp);
-      }
-    };
+    if (visible && !document.hidden && (down || Math.abs(vel) > 1 || cur > 0.3 || target > 0)) raf = requestAnimationFrame(tick);
   }
 
-  let activeCols = [];
-  let currentN = 0;
-
-  function rebuild() {
-    const n = visibleCols();
-    currentN = n;
-
-    activeCols.forEach(c => c.destroy());
-    activeCols = [];
-    grid.innerHTML = '';
-
-    const buckets = Array.from({ length: n }, () => []);
-    masterCards.forEach((card, i) => buckets[i % n].push(card));
-
-    activeCols = buckets
-      .filter(cards => cards.length)
-      .map((cards, ci) => buildColumn(cards, ci));
+  function kick() {
+    if (!raf && visible) { last = 0; raf = requestAnimationFrame(tick); }
   }
 
-  rebuild();
-
-  /* ── single resize handler: rebuild columns only when the breakpoint changes ── */
-  let _rvResizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(_rvResizeTimer);
-    _rvResizeTimer = setTimeout(() => {
-      const n = visibleCols();
-      if (n !== currentN) rebuild();
-    }, 150);
-  }, { passive: true });
-
-  window.addEventListener('orientationchange', () => {
-    setTimeout(() => {
-      const n = visibleCols();
-      if (n !== currentN) rebuild();
-    }, 400);
+  track.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    down = true;
+    dragged = false;
+    pid = e.pointerId;
+    sx = lx = e.clientX;
+    sp = pos;
+    lt = performance.now();
+    vel = 0;
+    hidePreview();
+    kick();
   });
 
+  window.addEventListener('pointermove', e => {
+    if (!down || e.pointerId !== pid) return;
+    const dx = e.clientX - sx;
+    if (!dragged && Math.abs(dx) > 6) {
+      dragged = true;
+      root.classList.add('is-drag');
+      try { track.setPointerCapture(pid); } catch (err) {}
+    }
+    if (!dragged) return;
+    const now = performance.now();
+    const dt = Math.max(1, now - lt);
+    vel = -(e.clientX - lx) / dt * 1000;
+    lx = e.clientX;
+    lt = now;
+    pos = sp - dx;
+    wrap();
+    apply();
+  });
+
+  function release(e) {
+    if (!down || (e && e.pointerId !== pid)) return;
+    down = false;
+    root.classList.remove('is-drag');
+    if (REDUCE_MOTION) vel = 0;
+    if (performance.now() - lt > 90) vel = 0;
+    vel = Math.max(-2600, Math.min(2600, vel));
+    kick();
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+
+  track.addEventListener('click', e => {
+    if (dragged) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragged = false;
+      return;
+    }
+    if (e.target.closest('a')) return;
+    const card = e.target.closest('.rvm-card');
+    const link = card && card.querySelector('a.rvm-proj');
+    if (link) link.click();
+  }, true);
+
+  track.addEventListener('dragstart', e => e.preventDefault());
+
+  root.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovered = true; });
+  root.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; hidePreview(); kick(); } });
+
+  root.addEventListener('focusin', e => {
+    focused = true;
+    const card = e.target.closest('.rvm-card');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const box = root.getBoundingClientRect();
+    const padL = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    if (r.left < box.left + padL || r.right > box.right - padL) {
+      pos += r.left - box.left - padL;
+      wrap();
+      apply();
+    }
+  });
+  root.addEventListener('focusout', () => {
+    setTimeout(() => { if (!root.contains(document.activeElement)) { focused = false; kick(); } }, 0);
+  });
+
+  document.addEventListener('visibilitychange', kick);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }, { rootMargin: '100px 0px' }).observe(root);
+
+  let rw = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(rw);
+    rw = setTimeout(build, 200);
+  });
+
+  const box = document.getElementById('rvmPreview');
+  const pimg = box && box.querySelector('img');
+  let px = 0, py = 0, cx = 0, cy = 0, praf = 0, shown = '';
+
+  function hidePreview() {
+    if (!box) return;
+    box.classList.remove('on');
+    shown = '';
+  }
+
+  function ploop() {
+    cx += (px - cx) * 0.18;
+    cy += (py - cy) * 0.18;
+    box.style.transform = `translate(${cx}px, ${cy}px)`;
+    praf = Math.abs(px - cx) + Math.abs(py - cy) > 0.5 ? requestAnimationFrame(ploop) : 0;
+  }
+
+  function place(e) {
+    const w = box.offsetWidth || 300;
+    const h = box.offsetHeight || 188;
+    px = e.clientX + 24 + w > innerWidth - 12 ? e.clientX - w - 24 : e.clientX + 24;
+    py = Math.max(12, Math.min(innerHeight - h - 12, e.clientY - h - 20));
+  }
+
+  if (box && pimg) {
+    root.addEventListener('pointermove', e => {
+      if (!fine.matches || e.pointerType !== 'mouse') return;
+      const card = !down && e.target.closest('.rvm-card.has-proj');
+      if (!card) { if (shown) hidePreview(); return; }
+      place(e);
+      const src = card.dataset.img;
+      if (shown !== src) {
+        if (!shown) { cx = px; cy = py; box.style.transform = `translate(${cx}px, ${cy}px)`; }
+        pimg.src = src;
+        shown = src;
+        box.classList.add('on');
+      }
+      if (!praf) praf = requestAnimationFrame(ploop);
+    });
+    window.addEventListener('scroll', () => { if (shown) hidePreview(); }, { passive: true });
+  }
+
+  if (document.readyState === 'complete') build();
+  else window.addEventListener('load', build);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  build();
 })();
 
 
