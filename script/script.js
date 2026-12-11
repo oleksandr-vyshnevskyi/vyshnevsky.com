@@ -1268,7 +1268,7 @@ gsap.registerPlugin(ScrollTrigger);
     }
     if (e.target.closest('a')) return;
     const card = e.target.closest('.rvm-card');
-    const link = card && card.querySelector('a.rvm-proj');
+    const link = card && card.querySelector('a.rvm-link');
     if (link) link.click();
   }, true);
 
