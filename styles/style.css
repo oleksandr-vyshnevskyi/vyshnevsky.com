@@ -2540,29 +2540,33 @@ a.stk-item:hover .stk-item-go svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rvm-card:hover .rvm-stars svg { animation: none; }
+  .rvm-card:hover .rvm-stars svg,
+  .rvm-card:hover .rvm-link .rvm-proj-arrow,
+  .rvm-link:focus-visible .rvm-proj-arrow { animation: none; }
 }
 
 .rvm-link {
+  --dx: 1;
+  --dy: 0;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
+  overflow: hidden;
   border: 1px solid var(--ga-20);
   color: var(--g);
-  transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+  transition: background var(--dur) ease, color var(--dur) ease, border-color var(--dur) ease, box-shadow var(--dur) ease;
 }
 
 .rvm-proj-arrow {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform var(--dur) var(--ease-out);
 }
 
 .rvm-card:hover .rvm-link,
@@ -2570,9 +2574,13 @@ a.stk-item:hover .stk-item-go svg {
   background: var(--g);
   border-color: var(--g);
   color: var(--g-btn);
+  box-shadow: 0 0 16px rgba(var(--g-rgb), .45);
 }
 
-.rvm-card:hover .rvm-link .rvm-proj-arrow { transform: rotate(45deg); }
+.rvm-card:hover .rvm-link .rvm-proj-arrow,
+.rvm-link:focus-visible .rvm-proj-arrow {
+  animation: btn-arrow-fly .8s linear;
+}
 
 .rvm-link:focus-visible {
   outline: 2px solid var(--g);
