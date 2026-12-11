@@ -2503,41 +2503,41 @@ a.stk-item:hover .stk-item-go svg {
 }
 
 .rvm-stars {
-  display: block;
-  width: 96px;
-  height: 19px;
-  overflow: visible;
+  display: flex;
+  gap: 4px;
   filter: drop-shadow(0 0 5px rgba(var(--g-rgb), .45));
   transition: filter .4s var(--ease-out);
 }
 
-.rvm-stars use {
-  transform-box: fill-box;
-  transform-origin: center;
+.rvm-stars svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  overflow: visible;
 }
 
 .rvm-card:hover .rvm-stars {
   filter: drop-shadow(0 0 8px rgba(var(--g-rgb), .8)) brightness(1.15);
 }
 
-.rvm-card:hover .rvm-stars use {
+.rvm-card:hover .rvm-stars svg {
   animation: rvmStar .6s var(--ease-out) both;
 }
 
-.rvm-card:hover .rvm-stars g:nth-child(2) use { animation-delay: .07s; }
-.rvm-card:hover .rvm-stars g:nth-child(3) use { animation-delay: .14s; }
-.rvm-card:hover .rvm-stars g:nth-child(4) use { animation-delay: .21s; }
-.rvm-card:hover .rvm-stars g:nth-child(5) use { animation-delay: .28s; }
+.rvm-card:hover .rvm-stars svg:nth-child(2) { animation-delay: .07s; }
+.rvm-card:hover .rvm-stars svg:nth-child(3) { animation-delay: .14s; }
+.rvm-card:hover .rvm-stars svg:nth-child(4) { animation-delay: .21s; }
+.rvm-card:hover .rvm-stars svg:nth-child(5) { animation-delay: .28s; }
 
 @keyframes rvmStar {
   0% { transform: scale(1) rotate(0); }
-  40% { transform: scale(1.35) rotate(-18deg); }
-  70% { transform: scale(.92) rotate(6deg); }
+  40% { transform: scale(1.4) rotate(-18deg); }
+  70% { transform: scale(.9) rotate(6deg); }
   100% { transform: scale(1) rotate(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rvm-card:hover .rvm-stars use { animation: none; }
+  .rvm-card:hover .rvm-stars svg { animation: none; }
 }
 
 .rvm-link {
