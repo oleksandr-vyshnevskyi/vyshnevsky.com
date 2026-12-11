@@ -2504,7 +2504,10 @@ a.stk-item:hover .stk-item-go svg {
 
 .rvm-stars {
   display: flex;
+  align-items: center;
   gap: 4px;
+  width: auto;
+  height: auto;
   filter: drop-shadow(0 0 5px rgba(var(--g-rgb), .45));
   transition: filter .4s var(--ease-out);
 }
